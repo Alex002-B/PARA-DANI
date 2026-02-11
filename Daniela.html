@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Dani 💜</title>
+
+<style>
+body {
+    background: linear-gradient(135deg, #c9a3ff, #f3d9ff);
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 160%;
+    text-align: center;
+    padding: 25px;
+    color: #4b1c5a;
+}
+
+#contenedor {
+    max-width: 650px;
+    margin: auto;
+    background: #fff7ff;
+    padding: 35px;
+    border-radius: 25px;
+    box-shadow: 0 0 25px rgba(160, 90, 200, 0.4);
+}
+
+button {
+    font-size: 1em;
+    padding: 14px 26px;
+    margin: 12px;
+    border: none;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #b57cff, #ff9de2);
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 10px #d59cff;
+}
+
+.oculto {
+    display: none;
+}
+
+#linea {
+    min-height: 120px;
+    margin: 25px 0;
+    line-height: 1.5;
+}
+
+hr {
+    border: none;
+    height: 2px;
+    background: linear-gradient(to right, #c38cff, #ffb3ea);
+    margin: 25px 0;
+}
+
+#emojis {
+    font-size: 200%;
+    margin-top: 15px;
+    min-height: 50px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="contenedor">
+
+<h2>🌷 Para Dani 💜</h2>
+
+<div id="linea"></div>
+<div id="emojis"></div>
+
+<div id="opciones" class="oculto">
+    <button onclick="seguir()">💖 Quiero seguir leyendo</button>
+    <button onclick="despues()">🌙 Prefiero después</button>
+</div>
+
+<div id="opciones2" class="oculto">
+    <button onclick="leerCarta()">📖 Estoy lista para leer</button>
+</div>
+
+<div id="final" class="oculto">
+    <hr>
+    <button onclick="leerCarta()">🔁 Repetir carta</button>
+    <button onclick="inicio()">🏠 Volver al inicio</button>
+</div>
+
+<!-- Música de fondo -->
+<audio id="musica" src="cancion.mp3" loop></audio>
+
+</div>
+
+<script>
+
+let linea = document.getElementById("linea");
+let emojisDiv = document.getElementById("emojis");
+let opciones = document.getElementById("opciones");
+let opciones2 = document.getElementById("opciones2");
+let final = document.getElementById("final");
+
+// Introducción
+let textos = [
+    "Hola Dani… 💜",
+    "Quería saludarte y hablar contigo un poquito…",
+    "Sé que hoy no te sientes bien y que estás triste por mi culpa.",
+    "Me duele saber que te hice sentir así.",
+    "Antes de seguir…",
+    "Me gustaría saber si quieres seguir hablando conmigo."
+];
+
+// Carta de perdón actualizada
+let carta = [
+    "Dani… quiero pedirte perdón por haber explotado contigo sobre cosas que no tienen nada que ver contigo.",
+    "Sé que te hice sentir mal, incluso en donde más te duele, y eso me duele muchísimo.",
+    "Te dije que te iba a dejar y eso nunca debió salir de mi boca.",
+    "Nunca fue mi intención hacerte sentir sola o insegura.",
+    "Prometo que voy a trabajar en mis reacciones y no dejar que la frustración me domine.",
+    "Gracias por ser paciente conmigo y por todo el amor que me das.",
+    "Te quiero con todo mi corazón 💖."
+];
+
+// Emojis según párrafo
+let emojisCarta = [
+    "💜😔",
+    "💔😢",
+    "😞💧",
+    "🙏💖",
+    "💪🌸",
+    "🌷💗",
+    "💖✨"
+];
+
+let i = 0;
+let j = 0;
+
+// Función para escribir letra por letra
+function escribir(texto, emoji="", callback) {
+    let k = 0;
+    linea.innerHTML = "";
+    emojisDiv.innerHTML = "";
+
+    let intervalo = setInterval(() => {
+        linea.innerHTML += texto.charAt(k);
+        k++;
+        if (k >= texto.length) {
+            clearInterval(intervalo);
+            // Mostrar emoji
+            emojisDiv.innerHTML = emoji;
+            setTimeout(callback, 1000);
+        }
+    }, 40);
+}
+
+// Mostrar introducción
+function mostrarIntro() {
+    if (i < textos.length) {
+        escribir(textos[i], "", () => {
+            i++;
+            mostrarIntro();
+        });
+    } else {
+        opciones.classList.remove("oculto");
+    }
+}
+
+// Opciones de continuar o después
+function seguir() {
+    opciones.classList.add("oculto");
+    opciones2.classList.remove("oculto");
+    escribir("Gracias por quedarte conmigo, Dani 💜", "", ()=>{});
+}
+
+function despues() {
+    opciones.classList.add("oculto");
+    escribir("Está bien, Dani. Te esperaré… Siempre estaré aquí para ti ❤️", "", ()=>{});
+    opciones2.classList.remove("oculto");
+}
+
+// Mostrar carta
+function leerCarta() {
+    opciones2.classList.add("oculto");
+    final.classList.add("oculto");
+
+    // Reproducir música
+    document.getElementById("musica").play();
+
+    j = 0;
+    mostrarCarta();
+}
+
+function mostrarCarta() {
+    if (j < carta.length) {
+        escribir(carta[j], emojisCarta[j], () => {
+            j++;
+            mostrarCarta();
+        });
+    } else {
+        escribir("Está canción es para ti 🎶💖", "🎵💜", () => {
+            final.classList.remove("oculto");
+        });
+    }
+}
+
+// Volver al inicio
+function inicio() {
+    i = 0;
+    j = 0;
+    opciones.classList.add("oculto");
+    opciones2.classList.add("oculto");
+    final.classList.add("oculto");
+    mostrarIntro();
+}
+
+mostrarIntro();
+
+</script>
+
+</body>
+</html>
